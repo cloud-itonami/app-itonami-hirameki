@@ -1,0 +1,42 @@
+{
+  "profileId": "hirameki-chishiki-shushu",
+  "provider": "murakumo-loopback",
+  "baseUrl": "http://127.0.0.1:18236/v1",
+  "model": "qwen4-35b-a3b",
+  "egressPermitted": false,
+  "reviewedLoopbackOnly": true,
+  "fullTextBytesHeld": 0,
+  "reviewStatus": "unreviewed",
+  "autoPublishAllowed": false,
+  "ontologyApiName": "itonami-hirameki",
+  "ontologyRid": "ri.ontology.yataverse.ontology.itonami-hirameki",
+  "allowedPrimaryHosts": [
+    "api.uspto.gov",
+    "ops.epo.org",
+    "patentscope.wipo.int"
+  ],
+  "profilePath": "hermes/profiles/hirameki-chishiki-shushu",
+  "treeChecksum": "sha256-tree:e5770d86a1f90169c02564871bde72cee448614ae234490211e6d87407249806",
+  "files": [
+    {
+      "path": "SOUL.md",
+      "sha256": "03b1ce5d648526890797d5d951030f7d6e51f20db7228b6475f38d9964946eed",
+      "bytes": 1303
+    },
+    {
+      "path": "config.yaml",
+      "sha256": "873611989485b348ac810dd5152c612d7369fd7c09346095a51f144b2f497841",
+      "bytes": 1093
+    },
+    {
+      "path": "scripts/evidence.mts",
+      "sha256": "8841ca4f928867bdf3103913024bc757384362f50ce75248dc9a2e633446dde9",
+      "bytes": 1158
+    },
+    {
+      "path": "yakuwari.edn",
+      "sha256": "f59501be50ac3b8069894dd459257f99bd84a1ee74052c49769c1578df810024",
+      "bytes": 2192
+    }
+  ]
+}

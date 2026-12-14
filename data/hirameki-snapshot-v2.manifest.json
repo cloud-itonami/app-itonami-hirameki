@@ -1,0 +1,73 @@
+{
+  "schema": "yataverse.ontology.snapshot/v2",
+  "adlVersion": 1,
+  "ontologyApiName": "itonami-hirameki",
+  "ontologyRid": "ri.ontology.yataverse.ontology.itonami-hirameki",
+  "oacSchemaVersion": "kotoba/oac/v1",
+  "oacSchemaCid": "bafkreie3edk3qes3ecq67stt2ri3lmvyftu3wnbggavv6tetp3juc6maiu",
+  "manifestCid": "bafyreiec5klfaer4mtuyc7vl7a76lzih2fjm4tjgbwm27omeezezdf6mla",
+  "prollyRootCid": "bafyreiczrj7bvyh33gyowfwnp7zzcyi6uezxk57zrs3jv24td65d55hwna",
+  "fullTextBytesHeld": 0,
+  "reviewStatus": "unreviewed",
+  "autoPublishAllowed": false,
+  "sourceMetadata": {
+    "seedFrontierTotal": 4914,
+    "schemaAttrCount": 41,
+    "stateTicks": 5299
+  },
+  "packing": {
+    "format": "carv2",
+    "indexCodec": "0x0401",
+    "dataOffset": 51,
+    "dataSize": 89397,
+    "indexOffset": 89448,
+    "indexSize": 430,
+    "archiveBytes": 89878,
+    "blockCount": 10,
+    "verifiedBlockCount": 10
+  },
+  "stats": {
+    "entityCount": 110,
+    "edgeCount": 40,
+    "factCount": 1217,
+    "maxInDegree": 40,
+    "blockCount": 10
+  },
+  "tables": {
+    "TokkyoGensen": {
+      "blockCid": "bafyreigpwg26gof25uhc7zb63yn2mryuqyt5qm5a33mwu4u7q5e7tnwybm",
+      "primaryKey": "gensenId",
+      "rowCount": 3
+    },
+    "TokkyoInyoHen": {
+      "blockCid": "bafyreibiyhnlaz2r2ymbcch33g2ay5u6tzfsziyszlgpqqlgjmh6foxx7m",
+      "primaryKey": "inyoHenId",
+      "rowCount": 40
+    },
+    "TokkyoKaihoTokei": {
+      "blockCid": "bafyreif4xhdl57qowwp26g4jnnn2nqtgmj3o7yfep72avhg2bkxvg47kzi",
+      "primaryKey": "tokeiId",
+      "rowCount": 11
+    },
+    "TokkyoKankatsu": {
+      "blockCid": "bafyreia35n3ww2zrlnw62p5khrjinph34p55qh6yw67usjq45f5r4lo6mu",
+      "primaryKey": "kankatsuCode",
+      "rowCount": 4
+    },
+    "TokkyoKenshoReceipt": {
+      "blockCid": "bafyreibwr3s43tq6frh5ltz4xpdi3odo42gd52vda6pwltfso4bv42i7xe",
+      "primaryKey": "receiptId",
+      "rowCount": 5
+    },
+    "TokkyoShushuJob": {
+      "blockCid": "bafyreig5et3c55yhny5utpxusu4hzflk5kzxoduk7dpjju4zbbio4vlzm4",
+      "primaryKey": "shushuJobId",
+      "rowCount": 40
+    },
+    "TokkyoShutsugan": {
+      "blockCid": "bafyreicupjnqbcskhvqmhmofymocv3zhxybhjhjnrzzc2pipe5geqs5pwq",
+      "primaryKey": "shutsuganId",
+      "rowCount": 7
+    }
+  }
+}

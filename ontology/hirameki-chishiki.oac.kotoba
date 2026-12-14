@@ -1,0 +1,1165 @@
+; Canonical kotoba/oac/v1 1:1 companion for cloud-itonami/app-itonami-hirameki (ontology/ontology.mts).
+; Pure L0 Kotoba S-form: zero reader macros, closed L1 declaration heads, Data != Authority.
+; Target Yataverse OSDK apiName: itonami-hirameki (ri.ontology.yataverse.ontology.itonami-hirameki).
+(ontology itonami.hirameki
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :accepted)
+  (:iri-base "https://itonami.cloud/ns/itonami-hirameki#")
+  (:storage-tier :warm-carv2)
+  (:temporal-mode :tx-log)
+
+  (class :hirameki/TokkyoGensen
+    (:api-name "TokkyoGensen")
+    (:display-name "Tokkyo Gensen")
+    (:plural-display-name "Tokkyo Gensen List")
+    (:primary-key :hirameki/gensen-id)
+    (:title-property :hirameki/meisho)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/gensen-id])
+    (:optional [:hirameki/allowed-host
+                :hirameki/auto-publish-allowed
+                :hirameki/distribution-gate
+                :hirameki/full-text-bytes-held
+                :hirameki/kankatsu-code
+                :hirameki/license-basis
+                :hirameki/license-tier
+                :hirameki/meisho
+                :hirameki/official-url
+                :hirameki/review-status
+                :hirameki/updated-at])
+    (:storage-tier :hot-ssd)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Gensen entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoInyoHen
+    (:api-name "TokkyoInyoHen")
+    (:display-name "Tokkyo Inyo Hen")
+    (:plural-display-name "Tokkyo Inyo Hen List")
+    (:primary-key :hirameki/inyo-hen-id)
+    (:title-property :hirameki/kankei-kind)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/inyo-hen-id])
+    (:optional [:hirameki/gensen-id
+                :hirameki/kankei-kind
+                :hirameki/kansoku-at
+                :hirameki/moto-shutsugan-id
+                :hirameki/resolved-in-corpus
+                :hirameki/saki-shutsugan-id
+                :hirameki/updated-at])
+    (:storage-tier :warm-carv2)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Inyo Hen entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoKaihoTokei
+    (:api-name "TokkyoKaihoTokei")
+    (:display-name "Tokkyo Kaiho Tokei")
+    (:plural-display-name "Tokkyo Kaiho Tokei List")
+    (:primary-key :hirameki/tokei-id)
+    (:title-property :hirameki/bunya-meisho)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/tokei-id])
+    (:optional [:hirameki/biko
+                :hirameki/bunya-meisho
+                :hirameki/cpc-section
+                :hirameki/cpc-subclass
+                :hirameki/essentiality
+                :hirameki/expired-share
+                :hirameki/expiring-soon-share
+                :hirameki/kijun-year
+                :hirameki/named-hhi-lower-bound
+                :hirameki/open-license-share
+                :hirameki/route-kind
+                :hirameki/sourcing
+                :hirameki/tokkyo-su-est
+                :hirameki/updated-at])
+    (:storage-tier :warm-carv2)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Kaiho Tokei entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoKankatsu
+    (:api-name "TokkyoKankatsu")
+    (:display-name "Tokkyo Kankatsu")
+    (:plural-display-name "Tokkyo Kankatsu List")
+    (:primary-key :hirameki/kankatsu-code)
+    (:title-property :hirameki/meisho)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/kankatsu-code])
+    (:optional [:hirameki/coverage-status
+                :hirameki/meisho
+                :hirameki/office-name
+                :hirameki/shutsugan-count
+                :hirameki/statutory-term-years
+                :hirameki/updated-at])
+    (:storage-tier :warm-carv2)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Kankatsu entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoKenshoReceipt
+    (:api-name "TokkyoKenshoReceipt")
+    (:display-name "Tokkyo Kensho Receipt")
+    (:plural-display-name "Tokkyo Kensho Receipts")
+    (:primary-key :hirameki/receipt-id)
+    (:title-property :hirameki/cid)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/receipt-id])
+    (:optional [:hirameki/bytes
+                :hirameki/cid
+                :hirameki/full-text-bytes-held
+                :hirameki/review-status
+                :hirameki/sha256
+                :hirameki/target-id
+                :hirameki/target-kind
+                :hirameki/verification-state
+                :hirameki/verified-at
+                :hirameki/yataverse-endpoint])
+    (:storage-tier :hot-ssd)
+    (:temporal-mode :bitemporal)
+    (:meaning "Tokkyo Kensho Receipt entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoShushuJob
+    (:api-name "TokkyoShushuJob")
+    (:display-name "Tokkyo Shushu Job")
+    (:plural-display-name "Tokkyo Shushu Jobs")
+    (:primary-key :hirameki/shushu-job-id)
+    (:title-property :hirameki/query-code)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/shushu-job-id])
+    (:optional [:hirameki/auto-publish-allowed
+                :hirameki/full-text-bytes-held
+                :hirameki/gensen-id
+                :hirameki/grown-at
+                :hirameki/grown-from
+                :hirameki/kankatsu-code
+                :hirameki/query-code
+                :hirameki/review-status
+                :hirameki/shushu-status
+                :hirameki/tick-count
+                :hirameki/updated-at])
+    (:storage-tier :warm-carv2)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Shushu Job entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (class :hirameki/TokkyoShutsugan
+    (:api-name "TokkyoShutsugan")
+    (:display-name "Tokkyo Shutsugan")
+    (:plural-display-name "Tokkyo Shutsugan List")
+    (:primary-key :hirameki/shutsugan-id)
+    (:title-property :hirameki/dai-mei)
+    (:extends [])
+    (:implements [])
+    (:identity-kind :kotoba/String)
+    (:required [:hirameki/shutsugan-id])
+    (:optional [:hirameki/bunya-code
+                :hirameki/dai-mei
+                :hirameki/essentiality
+                :hirameki/full-text-bytes-held
+                :hirameki/full-text-cid
+                :hirameki/full-text-sha256
+                :hirameki/gensen-id
+                :hirameki/joutai
+                :hirameki/kaiho-yotei-year
+                :hirameki/kankatsu-code
+                :hirameki/open-license-kind
+                :hirameki/review-status
+                :hirameki/shutsugan-year
+                :hirameki/shutsugannin-org
+                :hirameki/sonzoku-years
+                :hirameki/sourcing
+                :hirameki/toroku-year
+                :hirameki/updated-at])
+    (:storage-tier :warm-carv2)
+    (:temporal-mode :tx-log)
+    (:meaning "Tokkyo Shutsugan entity in itonami-hirameki (G1 release-clock observation only, fullTextBytesHeld=0)."))
+
+  (property :hirameki/allowed-host
+    (:api-name "allowedHost")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "allowedHost property of itonami-hirameki."))
+
+  (property :hirameki/auto-publish-allowed
+    (:api-name "autoPublishAllowed")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoShushuJob])
+    (:range :kotoba/Bool)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "autoPublishAllowed property of itonami-hirameki."))
+
+  (property :hirameki/biko
+    (:api-name "biko")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "biko property of itonami-hirameki."))
+
+  (property :hirameki/bunya-code
+    (:api-name "bunyaCode")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "bunyaCode property of itonami-hirameki."))
+
+  (property :hirameki/bunya-meisho
+    (:api-name "bunyaMeisho")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "bunyaMeisho property of itonami-hirameki."))
+
+  (property :hirameki/bytes
+    (:api-name "bytes")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "bytes property of itonami-hirameki."))
+
+  (property :hirameki/cid
+    (:api-name "cid")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :cid/data-root)
+    (:cardinality :one)
+    (:identity-role :evidence)
+    (:index-roles #{:eavt :vaet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "cid property of itonami-hirameki."))
+
+  (property :hirameki/coverage-status
+    (:api-name "coverageStatus")
+    (:domain :hirameki/TokkyoKankatsu)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "coverageStatus property of itonami-hirameki."))
+
+  (property :hirameki/cpc-section
+    (:api-name "cpcSection")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "cpcSection property of itonami-hirameki."))
+
+  (property :hirameki/cpc-subclass
+    (:api-name "cpcSubclass")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "cpcSubclass property of itonami-hirameki."))
+
+  (property :hirameki/dai-mei
+    (:api-name "daiMei")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "daiMei property of itonami-hirameki."))
+
+  (property :hirameki/distribution-gate
+    (:api-name "distributionGate")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "distributionGate property of itonami-hirameki."))
+
+  (property :hirameki/essentiality
+    (:api-name "essentiality")
+    (:domains [:hirameki/TokkyoKaihoTokei :hirameki/TokkyoShutsugan])
+    (:range :kotoba/F64)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "essentiality property of itonami-hirameki."))
+
+  (property :hirameki/expired-share
+    (:api-name "expiredShare")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/F64)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "expiredShare property of itonami-hirameki."))
+
+  (property :hirameki/expiring-soon-share
+    (:api-name "expiringSoonShare")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/F64)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "expiringSoonShare property of itonami-hirameki."))
+
+  (property :hirameki/full-text-bytes-held
+    (:api-name "fullTextBytesHeld")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoKenshoReceipt :hirameki/TokkyoShushuJob :hirameki/TokkyoShutsugan])
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "fullTextBytesHeld property of itonami-hirameki."))
+
+  (property :hirameki/full-text-cid
+    (:api-name "fullTextCid")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :cid/data-root)
+    (:cardinality :one)
+    (:identity-role :evidence)
+    (:index-roles #{:eavt :vaet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "fullTextCid property of itonami-hirameki."))
+
+  (property :hirameki/full-text-sha256
+    (:api-name "fullTextSha256")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "fullTextSha256 property of itonami-hirameki."))
+
+  (property :hirameki/gensen-id
+    (:api-name "gensenId")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoInyoHen :hirameki/TokkyoShushuJob :hirameki/TokkyoShutsugan])
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "gensenId property of itonami-hirameki."))
+
+  (property :hirameki/grown-at
+    (:api-name "grownAt")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "grownAt property of itonami-hirameki."))
+
+  (property :hirameki/grown-from
+    (:api-name "grownFrom")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "grownFrom property of itonami-hirameki."))
+
+  (property :hirameki/inyo-hen-id
+    (:api-name "inyoHenId")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "inyoHenId property of itonami-hirameki."))
+
+  (property :hirameki/joutai
+    (:api-name "joutai")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "joutai property of itonami-hirameki."))
+
+  (property :hirameki/kaiho-yotei-year
+    (:api-name "kaihoYoteiYear")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "kaihoYoteiYear property of itonami-hirameki."))
+
+  (property :hirameki/kankatsu-code
+    (:api-name "kankatsuCode")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoKankatsu :hirameki/TokkyoShushuJob :hirameki/TokkyoShutsugan])
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "kankatsuCode property of itonami-hirameki."))
+
+  (property :hirameki/kankei-kind
+    (:api-name "kankeiKind")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "kankeiKind property of itonami-hirameki."))
+
+  (property :hirameki/kansoku-at
+    (:api-name "kansokuAt")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "kansokuAt property of itonami-hirameki."))
+
+  (property :hirameki/kijun-year
+    (:api-name "kijunYear")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "kijunYear property of itonami-hirameki."))
+
+  (property :hirameki/license-basis
+    (:api-name "licenseBasis")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "licenseBasis property of itonami-hirameki."))
+
+  (property :hirameki/license-tier
+    (:api-name "licenseTier")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "licenseTier property of itonami-hirameki."))
+
+  (property :hirameki/meisho
+    (:api-name "meisho")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoKankatsu])
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "meisho property of itonami-hirameki."))
+
+  (property :hirameki/moto-shutsugan-id
+    (:api-name "motoShutsuganId")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "motoShutsuganId property of itonami-hirameki."))
+
+  (property :hirameki/named-hhi-lower-bound
+    (:api-name "namedHhiLowerBound")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/F64)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "namedHhiLowerBound property of itonami-hirameki."))
+
+  (property :hirameki/office-name
+    (:api-name "officeName")
+    (:domain :hirameki/TokkyoKankatsu)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "officeName property of itonami-hirameki."))
+
+  (property :hirameki/official-url
+    (:api-name "officialUrl")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "officialUrl property of itonami-hirameki."))
+
+  (property :hirameki/open-license-kind
+    (:api-name "openLicenseKind")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "openLicenseKind property of itonami-hirameki."))
+
+  (property :hirameki/open-license-share
+    (:api-name "openLicenseShare")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/F64)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "openLicenseShare property of itonami-hirameki."))
+
+  (property :hirameki/query-code
+    (:api-name "queryCode")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "queryCode property of itonami-hirameki."))
+
+  (property :hirameki/receipt-id
+    (:api-name "receiptId")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "receiptId property of itonami-hirameki."))
+
+  (property :hirameki/resolved-in-corpus
+    (:api-name "resolvedInCorpus")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/Bool)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "resolvedInCorpus property of itonami-hirameki."))
+
+  (property :hirameki/review-status
+    (:api-name "reviewStatus")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoKenshoReceipt :hirameki/TokkyoShushuJob :hirameki/TokkyoShutsugan])
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "reviewStatus property of itonami-hirameki."))
+
+  (property :hirameki/route-kind
+    (:api-name "routeKind")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "routeKind property of itonami-hirameki."))
+
+  (property :hirameki/saki-shutsugan-id
+    (:api-name "sakiShutsuganId")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "sakiShutsuganId property of itonami-hirameki."))
+
+  (property :hirameki/sha256
+    (:api-name "sha256")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "sha256 property of itonami-hirameki."))
+
+  (property :hirameki/shushu-job-id
+    (:api-name "shushuJobId")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shushuJobId property of itonami-hirameki."))
+
+  (property :hirameki/shushu-status
+    (:api-name "shushuStatus")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shushuStatus property of itonami-hirameki."))
+
+  (property :hirameki/shutsugan-count
+    (:api-name "shutsuganCount")
+    (:domain :hirameki/TokkyoKankatsu)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shutsuganCount property of itonami-hirameki."))
+
+  (property :hirameki/shutsugan-id
+    (:api-name "shutsuganId")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shutsuganId property of itonami-hirameki."))
+
+  (property :hirameki/shutsugan-year
+    (:api-name "shutsuganYear")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shutsuganYear property of itonami-hirameki."))
+
+  (property :hirameki/shutsugannin-org
+    (:api-name "shutsuganninOrg")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "shutsuganninOrg property of itonami-hirameki."))
+
+  (property :hirameki/sonzoku-years
+    (:api-name "sonzokuYears")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "sonzokuYears property of itonami-hirameki."))
+
+  (property :hirameki/sourcing
+    (:api-name "sourcing")
+    (:domains [:hirameki/TokkyoKaihoTokei :hirameki/TokkyoShutsugan])
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "sourcing property of itonami-hirameki."))
+
+  (property :hirameki/statutory-term-years
+    (:api-name "statutoryTermYears")
+    (:domain :hirameki/TokkyoKankatsu)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "statutoryTermYears property of itonami-hirameki."))
+
+  (property :hirameki/target-id
+    (:api-name "targetId")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "targetId property of itonami-hirameki."))
+
+  (property :hirameki/target-kind
+    (:api-name "targetKind")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "targetKind property of itonami-hirameki."))
+
+  (property :hirameki/tick-count
+    (:api-name "tickCount")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "tickCount property of itonami-hirameki."))
+
+  (property :hirameki/tokei-id
+    (:api-name "tokeiId")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :primary-key)
+    (:index true)
+    (:index-roles #{:eavt :avet :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "tokeiId property of itonami-hirameki."))
+
+  (property :hirameki/tokkyo-su-est
+    (:api-name "tokkyoSuEst")
+    (:domain :hirameki/TokkyoKaihoTokei)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "tokkyoSuEst property of itonami-hirameki."))
+
+  (property :hirameki/toroku-year
+    (:api-name "torokuYear")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :kotoba/I32)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "torokuYear property of itonami-hirameki."))
+
+  (property :hirameki/updated-at
+    (:api-name "updatedAt")
+    (:domains [:hirameki/TokkyoGensen :hirameki/TokkyoInyoHen :hirameki/TokkyoKaihoTokei :hirameki/TokkyoKankatsu :hirameki/TokkyoShushuJob :hirameki/TokkyoShutsugan])
+    (:range :kotoba/Iso8601Timestamp)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "updatedAt property of itonami-hirameki."))
+
+  (property :hirameki/verification-state
+    (:api-name "verificationState")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "verificationState property of itonami-hirameki."))
+
+  (property :hirameki/verified-at
+    (:api-name "verifiedAt")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/Iso8601Timestamp)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "verifiedAt property of itonami-hirameki."))
+
+  (property :hirameki/yataverse-endpoint
+    (:api-name "yataverseEndpoint")
+    (:domain :hirameki/TokkyoKenshoReceipt)
+    (:range :kotoba/String)
+    (:cardinality :one)
+    (:identity-role :metadata)
+    (:index-roles #{:eavt :column})
+    (:key-visibility :plaintext-ordered)
+    (:meaning "yataverseEndpoint property of itonami-hirameki."))
+
+  (relation :hirameki/tokkyo-gensen-shushu-jobs
+    (:api-name "gensen")
+    (:link-type-id "tokkyo-gensen-shushu-jobs")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :hirameki/TokkyoGensen)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/gensen-id)
+    (:source-key :hirameki/gensen-id)
+    (:target-key :hirameki/gensen-id)
+    (:inverse :hirameki/shushu-jobs)
+    (:inverse-api-name "shushuJobs")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoShushuJob :one :hirameki/TokkyoGensen})
+    (:meaning "Links TokkyoShushuJob to TokkyoGensen via gensenId."))
+
+  (relation :hirameki/tokkyo-gensen-shutsugan
+    (:api-name "gensen")
+    (:link-type-id "tokkyo-gensen-shutsugan")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :hirameki/TokkyoGensen)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/gensen-id)
+    (:source-key :hirameki/gensen-id)
+    (:target-key :hirameki/gensen-id)
+    (:inverse :hirameki/shutsugan-list)
+    (:inverse-api-name "shutsuganList")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoShutsugan :one :hirameki/TokkyoGensen})
+    (:meaning "Links TokkyoShutsugan to TokkyoGensen via gensenId."))
+
+  (relation :hirameki/tokkyo-kaiho-tokei-shutsugan
+    (:api-name "kaihoTokei")
+    (:link-type-id "tokkyo-kaiho-tokei-shutsugan")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :hirameki/TokkyoKaihoTokei)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/bunya-code)
+    (:source-key :hirameki/bunya-code)
+    (:target-key :hirameki/tokei-id)
+    (:inverse :hirameki/shutsugan-list)
+    (:inverse-api-name "shutsuganList")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoShutsugan :one :hirameki/TokkyoKaihoTokei})
+    (:meaning "Links TokkyoShutsugan to TokkyoKaihoTokei via bunyaCode."))
+
+  (relation :hirameki/tokkyo-kankatsu-gensen
+    (:api-name "kankatsu")
+    (:link-type-id "tokkyo-kankatsu-gensen")
+    (:domain :hirameki/TokkyoGensen)
+    (:range :hirameki/TokkyoKankatsu)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/kankatsu-code)
+    (:source-key :hirameki/kankatsu-code)
+    (:target-key :hirameki/kankatsu-code)
+    (:inverse :hirameki/gensen-list)
+    (:inverse-api-name "gensenList")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoGensen :one :hirameki/TokkyoKankatsu})
+    (:meaning "Links TokkyoGensen to TokkyoKankatsu via kankatsuCode."))
+
+  (relation :hirameki/tokkyo-kankatsu-shushu-jobs
+    (:api-name "kankatsu")
+    (:link-type-id "tokkyo-kankatsu-shushu-jobs")
+    (:domain :hirameki/TokkyoShushuJob)
+    (:range :hirameki/TokkyoKankatsu)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/kankatsu-code)
+    (:source-key :hirameki/kankatsu-code)
+    (:target-key :hirameki/kankatsu-code)
+    (:inverse :hirameki/shushu-jobs)
+    (:inverse-api-name "shushuJobs")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoShushuJob :one :hirameki/TokkyoKankatsu})
+    (:meaning "Links TokkyoShushuJob to TokkyoKankatsu via kankatsuCode."))
+
+  (relation :hirameki/tokkyo-kankatsu-shutsugan
+    (:api-name "kankatsu")
+    (:link-type-id "tokkyo-kankatsu-shutsugan")
+    (:domain :hirameki/TokkyoShutsugan)
+    (:range :hirameki/TokkyoKankatsu)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/kankatsu-code)
+    (:source-key :hirameki/kankatsu-code)
+    (:target-key :hirameki/kankatsu-code)
+    (:inverse :hirameki/shutsugan-list)
+    (:inverse-api-name "shutsuganList")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoShutsugan :one :hirameki/TokkyoKankatsu})
+    (:meaning "Links TokkyoShutsugan to TokkyoKankatsu via kankatsuCode."))
+
+  (relation :hirameki/tokkyo-shutsugan-inyo-out
+    (:api-name "motoShutsugan")
+    (:link-type-id "tokkyo-shutsugan-inyo-out")
+    (:domain :hirameki/TokkyoInyoHen)
+    (:range :hirameki/TokkyoShutsugan)
+    (:cardinality :many-to-one)
+    (:direction :directed)
+    (:foreign-key :hirameki/moto-shutsugan-id)
+    (:source-key :hirameki/moto-shutsugan-id)
+    (:target-key :hirameki/shutsugan-id)
+    (:inverse :hirameki/outgoing-inyo)
+    (:inverse-api-name "outgoingInyo")
+    (:inverse-cardinality :many)
+    (:index-roles #{:vaet :csr})
+    (:roles {:many :hirameki/TokkyoInyoHen :one :hirameki/TokkyoShutsugan})
+    (:meaning "Links TokkyoInyoHen to TokkyoShutsugan via motoShutsuganId."))
+
+  (action :hirameki/enqueue-tokkyo-shushu-job
+    (:api-name "enqueue-tokkyo-shushu-job")
+    (:display-name "Enqueue Tokkyo Shushu Job")
+    (:params [[:shushu-job-id :kotoba/String]
+              [:gensen-id :kotoba/String]
+              [:kankatsu-code :kotoba/String]
+              [:query-code :kotoba/String]
+              [:grown-from :kotoba/String]
+              [:shushu-status :kotoba/String]
+              [:tick-count :kotoba/I32]
+              [:full-text-bytes-held :kotoba/I32]
+              [:review-status :kotoba/String]
+              [:auto-publish-allowed :kotoba/Bool]
+              [:grown-at :kotoba/String]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Enqueue a bounded citation-frontier observation job targeting reviewed primary patent sources (fullTextBytesHeld=0, autoPublishAllowed=false)."))
+
+  (action :hirameki/record-tokkyo-inyo-hen
+    (:api-name "record-tokkyo-inyo-hen")
+    (:display-name "Record Tokkyo Inyo Hen")
+    (:params [[:inyo-hen-id :kotoba/String]
+              [:moto-shutsugan-id :kotoba/String]
+              [:saki-shutsugan-id :kotoba/String]
+              [:kankei-kind :kotoba/String]
+              [:gensen-id :kotoba/String]
+              [:kansoku-at :kotoba/String]
+              [:resolved-in-corpus :kotoba/Bool]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Record a directed public patent citation graph observation edge without validity or infringement assertions (G1)."))
+
+  (action :hirameki/record-tokkyo-kaiho-tokei
+    (:api-name "record-tokkyo-kaiho-tokei")
+    (:display-name "Record Tokkyo Kaiho Tokei")
+    (:params [[:tokei-id :kotoba/String]
+              [:cpc-section :kotoba/String]
+              [:cpc-subclass :kotoba/String]
+              [:bunya-meisho :kotoba/String]
+              [:kijun-year :kotoba/I32]
+              [:tokkyo-su-est :kotoba/I32]
+              [:expired-share :kotoba/F64]
+              [:expiring-soon-share :kotoba/F64]
+              [:open-license-share :kotoba/F64]
+              [:essentiality :kotoba/F64]
+              [:named-hhi-lower-bound :kotoba/F64]
+              [:route-kind :kotoba/String]
+              [:sourcing :kotoba/String]
+              [:biko :kotoba/String]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Record a CPC subclass release-clock and assignee concentration lower-bound observation (G1 release map only)."))
+
+  (action :hirameki/record-tokkyo-kensho-receipt
+    (:api-name "record-tokkyo-kensho-receipt")
+    (:display-name "Record Tokkyo Kensho Receipt")
+    (:params [[:receipt-id :kotoba/String]
+              [:target-kind :kotoba/String]
+              [:target-id :kotoba/String]
+              [:sha256 :kotoba/String]
+              [:cid :cid/data-root]
+              [:bytes :kotoba/I32]
+              [:full-text-bytes-held :kotoba/I32]
+              [:yataverse-endpoint :kotoba/String]
+              [:verification-state :kotoba/String]
+              [:review-status :kotoba/String]
+              [:verified-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Record a verified SHA-256 -> CIDv1 raw sha2-256 verification receipt for a hirameki shard or snapshot/v2 artifact (fullTextBytesHeld=0)."))
+
+  (action :hirameki/register-tokkyo-gensen
+    (:api-name "register-tokkyo-gensen")
+    (:display-name "Register Tokkyo Gensen")
+    (:params [[:gensen-id :kotoba/String]
+              [:kankatsu-code :kotoba/String]
+              [:meisho :kotoba/String]
+              [:official-url :kotoba/String]
+              [:allowed-host :kotoba/String]
+              [:license-tier :kotoba/String]
+              [:license-basis :kotoba/String]
+              [:distribution-gate :kotoba/String]
+              [:review-status :kotoba/String]
+              [:auto-publish-allowed :kotoba/Bool]
+              [:full-text-bytes-held :kotoba/I32]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Register a reviewed primary patent source (allowlist-only api.uspto.gov/ops.epo.org/patentscope.wipo.int; hard-blocks commercial vendors)."))
+
+  (action :hirameki/register-tokkyo-kankatsu
+    (:api-name "register-tokkyo-kankatsu")
+    (:display-name "Register Tokkyo Kankatsu")
+    (:params [[:kankatsu-code :kotoba/String]
+              [:meisho :kotoba/String]
+              [:office-name :kotoba/String]
+              [:statutory-term-years :kotoba/I32]
+              [:coverage-status :kotoba/String]
+              [:shutsugan-count :kotoba/I32]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Register a public patent jurisdiction catalog entry (release-clock observation only; G1 non-adjudicating)."))
+
+  (action :hirameki/update-tokkyo-gensen-gate
+    (:api-name "update-tokkyo-gensen-gate")
+    (:display-name "Update Tokkyo Gensen Gate")
+    (:params [[:object-to-modify-parameter :hirameki/TokkyoGensen]
+              [:kankatsu-code :kotoba/String]
+              [:meisho :kotoba/String]
+              [:official-url :kotoba/String]
+              [:allowed-host :kotoba/String]
+              [:license-tier :kotoba/String]
+              [:license-basis :kotoba/String]
+              [:distribution-gate :kotoba/String]
+              [:review-status :kotoba/String]
+              [:auto-publish-allowed :kotoba/Bool]
+              [:full-text-bytes-held :kotoba/I32]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Update license tier, reviewStatus, and distribution gate on a TokkyoGensen (fail-closed if unreviewed or autoPublishAllowed=true)."))
+
+  (action :hirameki/update-tokkyo-shushu-job-status
+    (:api-name "update-tokkyo-shushu-job-status")
+    (:display-name "Update Tokkyo Shushu Job Status")
+    (:params [[:object-to-modify-parameter :hirameki/TokkyoShushuJob]
+              [:gensen-id :kotoba/String]
+              [:kankatsu-code :kotoba/String]
+              [:query-code :kotoba/String]
+              [:grown-from :kotoba/String]
+              [:shushu-status :kotoba/String]
+              [:tick-count :kotoba/I32]
+              [:full-text-bytes-held :kotoba/I32]
+              [:review-status :kotoba/String]
+              [:auto-publish-allowed :kotoba/Bool]
+              [:grown-at :kotoba/String]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Update tick count and status of a TokkyoShushuJob while preserving fullTextBytesHeld=0 and autoPublishAllowed=false."))
+
+  (action :hirameki/upsert-tokkyo-shutsugan
+    (:api-name "upsert-tokkyo-shutsugan")
+    (:display-name "Upsert Tokkyo Shutsugan")
+    (:params [[:shutsugan-id :kotoba/String]
+              [:kankatsu-code :kotoba/String]
+              [:gensen-id :kotoba/String]
+              [:bunya-code :kotoba/String]
+              [:dai-mei :kotoba/String]
+              [:shutsugannin-org :kotoba/String]
+              [:shutsugan-year :kotoba/I32]
+              [:toroku-year :kotoba/I32]
+              [:sonzoku-years :kotoba/I32]
+              [:kaiho-yotei-year :kotoba/I32]
+              [:joutai :kotoba/String]
+              [:open-license-kind :kotoba/String]
+              [:essentiality :kotoba/F64]
+              [:full-text-sha256 :kotoba/String]
+              [:full-text-cid :cid/data-root]
+              [:full-text-bytes-held :kotoba/I32]
+              [:sourcing :kotoba/String]
+              [:review-status :kotoba/String]
+              [:updated-at :kotoba/Iso8601Timestamp]])
+    (:effect-row #{:graph/assert :audit/append})
+    (:capabilities #{:host/itonami-hirameki-write})
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Record a public patent bibliographic observation with SHA-256/CIDv1 raw locator only (fullTextBytesHeld=0, org-only per G6, G1 release-clock only)."))
+
+  (invariant :hirameki/g1-release-clock-observation-only
+    (:severity :fail-closed)
+    (:rule "G1: Release-clock and citation-graph observation only. Freedom-to-Operate (FTO), infringement verdicts, legal validity assertions, equity signals, and design-around-to-evade guidance are unrepresentable and fail closed."))
+
+  (invariant :hirameki/g6-org-only-no-person-inventor
+    (:severity :fail-closed)
+    (:rule "G6: Assignees are organizations only; personal inventor identifiers (:hirameki.inventor/person) are stripped and forbidden."))
+
+  (invariant :hirameki/zero-full-text-bytes-held
+    (:severity :fail-closed)
+    (:rule "fullTextBytesHeld must equal 0 in Git, OSDK metadata, and snapshot/v2 packs; only SHA-256 and CIDv1 raw locators may be stored."))
+
+  (invariant :hirameki/reviewed-primary-source-allowlist-and-vendor-block
+    (:severity :fail-closed)
+    (:rule "Primary patent ingestion allows only api.uspto.gov, ops.epo.org, and patentscope.wipo.int; Derwent, Westlaw, LexisNexis, Bloomberg Law, and Wolters Kluwer are hard-blocked."))
+
+  (invariant :hirameki/green-cross-murakumo-loopback-and-no-autopublish
+    (:severity :fail-closed)
+    (:rule "Inference targets reviewed loopback Murakumo http://127.0.0.1:18236/v1 model qwen4-35b-a3b with egressPermitted=false, reviewStatus=unreviewed default, and autoPublishAllowed=false."))
+)

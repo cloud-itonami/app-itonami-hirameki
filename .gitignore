@@ -2,7 +2,10 @@
 .clj-kondo/
 .lsp/
 app/dist/
-data/
+data/*
+!data/hirameki-snapshot-v2.car
+!data/hirameki-snapshot-v2.manifest.json
+.sdk-*/
 node_modules/
 *.log
 dist/
