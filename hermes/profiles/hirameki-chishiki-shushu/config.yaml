@@ -1,0 +1,44 @@
+model:
+  provider: murakumo-loopback
+  base_url: http://127.0.0.1:18236/v1
+  default: qwen4-35b-a3b
+  max_tokens: 4096
+  context_length: 65536
+  reasoning_effort: none
+green_cross:
+  egressPermitted: false
+  reviewedLoopbackOnly: true
+  allowedLoopbackHosts:
+    - 127.0.0.1
+    - "::1"
+  fullTextBytesHeld: 0
+  reviewStatus: unreviewed
+  autoPublishAllowed: false
+hirameki_guardrails:
+  g1ReleaseClockObservationOnly: true
+  g6NoPersonInventor: true
+  allowedPrimaryHosts:
+    - api.uspto.gov
+    - ops.epo.org
+    - patentscope.wipo.int
+  prohibitedCommercialVendors:
+    - Derwent
+    - Westlaw
+    - LexisNexis
+    - Bloomberg Law
+    - Wolters Kluwer
+providers:
+  murakumo-loopback:
+    base_url: http://127.0.0.1:18236/v1
+    api_mode: chat_completions
+    egressPermitted: false
+    reviewedLoopbackOnly: true
+    models:
+      qwen4-35b-a3b:
+        context_length: 65536
+        max_tokens: 4096
+        reasoning_effort: none
+telemetry:
+  profile: hirameki-chishiki-shushu
+  project: cloud-itonami/app-itonami-hirameki
+  ontology_rid: ri.ontology.yataverse.ontology.itonami-hirameki

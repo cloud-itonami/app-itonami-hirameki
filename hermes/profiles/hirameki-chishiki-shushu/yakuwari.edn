@@ -1,0 +1,26 @@
+;; yakuwari.edn - authority table for hirameki-chishiki-shushu
+;; ASCII only. Unlisted capabilities are blocked fail-closed.
+{:yakuwari/id :hirameki-chishiki-shushu
+ :yakuwari/project "cloud-itonami/app-itonami-hirameki"
+ :yakuwari/objective "Observe public patent release clocks and citation graphs across reviewed primary offices (api.uspto.gov, ops.epo.org, patentscope.wipo.int) with fullTextBytesHeld=0, reviewStatus=unreviewed, autoPublishAllowed=false, and G1 non-adjudicating guardrails."
+ :yakuwari/ontology "ri.ontology.yataverse.ontology.itonami-hirameki"
+ :yakuwari/inference {:provider :murakumo-loopback :base-url "http://127.0.0.1:18236/v1" :model "qwen4-35b-a3b" :egress-permitted false :reviewed-loopback-only true}
+ :yakuwari/capabilities
+ [{:capability :read-reviewed-tokkyo-gensen :decision :autonomous
+   :note "allowlist-only: api.uspto.gov, ops.epo.org, patentscope.wipo.int"}
+  {:capability :write-own-workspace :decision :autonomous
+   :note "append verified metadata and SHA-256/CIDv1 raw locators only (fullTextBytesHeld=0)"}
+  {:capability :propose-snapshot-v2 :decision :propose
+   :note "export yataverse.ontology.snapshot/v2 CARv2 0x0401 pack with reviewStatus=unreviewed and autoPublishAllowed=false"}
+  {:capability :ingest-commercial-vendor :decision :blocked
+   :note "Derwent, Westlaw, LexisNexis, Bloomberg Law, Wolters Kluwer strictly hard-blocked"}
+  {:capability :emit-g1-legal-assertion :decision :blocked
+   :note "G1: Freedom-to-Operate (FTO), infringement verdicts, legal validity assertions, equity signals, and design-around evasion forbidden"}
+  {:capability :store-person-inventor :decision :blocked
+   :note "G6: org-level assignee only; :hirameki.inventor/person stripped and forbidden"}
+  {:capability :embed-full-text :decision :blocked
+   :note "fullTextBytesHeld must equal 0; store SHA-256 -> CIDv1 raw locators only"}
+  {:capability :auto-publish :decision :blocked
+   :note "autoPublishAllowed=false; unreviewed artifacts cannot be promoted without explicit review"}
+  {:capability :unreviewed-remote-inference :decision :blocked
+   :note "Green-Cross ADR-2608130100: egressPermitted=false default; reviewed loopback Murakumo only"}]}

@@ -1,7 +1,38 @@
 {
-  "name": "cloud-itonami-hirameki-harvest",
+  "name": "@itonami/hirameki",
+  "version": "0.1.0",
   "private": true,
-  "comment": "shadow-cljs compiles src/hirameki/edge/worker.cljk -> dist/worker.js, the Cron-triggered harvest.",
-  "scripts": { "build": "amu compile --target wasm32-browser worker" },
-  "devDependencies": { "shadow-cljs": "^2.28.20", "wrangler": "^4.0.0" }
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "comment": "shadow-cljs compiles src/hirameki/edge/worker.cljk -> dist/worker.js; TypeScript/OSDK layer provides itonami-hirameki Palantir OSDK, kotoba/oac/v1, snapshot/v2 CARv2 0x0401, and Murakumo G1 guardrails.",
+  "scripts": {
+    "build": "amu compile --target wasm32-browser worker",
+    "check": "tsc --noEmit",
+    "osdk:compile": "maker -i ontology/ontology.mts -o ontology/ontology.json",
+    "osdk:sdk": "node scripts/generate-sdk.mts",
+    "osdk:all": "pnpm run osdk:compile && pnpm run osdk:sdk",
+    "profiles:gen": "node scripts/gen-profiles.mts",
+    "snapshot:export": "node scripts/export-snapshot-v2.mts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@osdk/api": "2.96.0",
+    "@osdk/client": "2.96.0",
+    "@osdk/foundry.admin": "2.90.0",
+    "@osdk/foundry.core": "2.90.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.96.0",
+    "@osdk/generator-converters.ontologyir": "2.96.0",
+    "@osdk/maker": "0.95.0",
+    "@types/node": "^24.0.0",
+    "shadow-cljs": "^2.28.20",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1",
+    "wrangler": "^4.0.0"
+  }
 }
