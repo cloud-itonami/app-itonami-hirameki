@@ -1,9 +1,11 @@
-;; yakuwari.edn - authority table for hirameki-chishiki-shushu
+;; yakuwari.edn - Pure Palantir OSDK + kotoba/oac/v1 authority table for hirameki-chishiki-shushu
 ;; ASCII only. Unlisted capabilities are blocked fail-closed.
 {:yakuwari/id :hirameki-chishiki-shushu
+ :yakuwari/runtime :osdk-oac
  :yakuwari/project "cloud-itonami/app-itonami-hirameki"
  :yakuwari/objective "Observe public patent release clocks and citation graphs across reviewed primary offices (api.uspto.gov, ops.epo.org, patentscope.wipo.int) with fullTextBytesHeld=0, reviewStatus=unreviewed, autoPublishAllowed=false, and G1 non-adjudicating guardrails."
  :yakuwari/ontology "ri.ontology.yataverse.ontology.itonami-hirameki"
+ :yakuwari/oac-companion "ontology/hirameki-chishiki.oac.kotoba"
  :yakuwari/inference {:provider :murakumo-loopback :base-url "http://127.0.0.1:18236/v1" :model "qwen4-35b-a3b" :egress-permitted false :reviewed-loopback-only true}
  :yakuwari/capabilities
  [{:capability :read-reviewed-tokkyo-gensen :decision :autonomous

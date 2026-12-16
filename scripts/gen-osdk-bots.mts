@@ -12,7 +12,7 @@ import {
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const PROFILE_ID = DEFAULT_HIRAMEKI_MURAKUMO_PROFILE.profileId;
-const PROFILE_DIR = join(root, "hermes", "profiles", PROFILE_ID);
+const BOT_DIR = join(root, "config", "osdk-bots", PROFILE_ID);
 
 function sha256Hex(content: Buffer | string): string {
   return createHash("sha256").update(content).digest("hex");
@@ -26,12 +26,14 @@ function assertAsciiOnly(text: string, label: string): void {
   }
 }
 
-const yakuwariEdn = `;; yakuwari.edn - authority table for ${PROFILE_ID}
+const yakuwariEdn = `;; yakuwari.edn - Pure Palantir OSDK + kotoba/oac/v1 authority table for ${PROFILE_ID}
 ;; ASCII only. Unlisted capabilities are blocked fail-closed.
 {:yakuwari/id :${PROFILE_ID}
+ :yakuwari/runtime :osdk-oac
  :yakuwari/project "cloud-itonami/app-itonami-hirameki"
  :yakuwari/objective "Observe public patent release clocks and citation graphs across reviewed primary offices (api.uspto.gov, ops.epo.org, patentscope.wipo.int) with fullTextBytesHeld=0, reviewStatus=unreviewed, autoPublishAllowed=false, and G1 non-adjudicating guardrails."
  :yakuwari/ontology "${HIRAMEKI_ONTOLOGY_RID}"
+ :yakuwari/oac-companion "ontology/hirameki-chishiki.oac.kotoba"
  :yakuwari/inference {:provider :murakumo-loopback :base-url "${MURAKUMO_LOOPBACK_BASE_URL}" :model "${MURAKUMO_LOOPBACK_MODEL}" :egress-permitted false :reviewed-loopback-only true}
  :yakuwari/capabilities
  [{:capability :read-reviewed-tokkyo-gensen :decision :autonomous
@@ -55,55 +57,56 @@ const yakuwariEdn = `;; yakuwari.edn - authority table for ${PROFILE_ID}
 `;
 assertAsciiOnly(yakuwariEdn, `${PROFILE_ID}/yakuwari.edn`);
 
-const configYaml = `model:
-  provider: murakumo-loopback
-  base_url: ${MURAKUMO_LOOPBACK_BASE_URL}
-  default: ${MURAKUMO_LOOPBACK_MODEL}
-  max_tokens: 4096
-  context_length: 65536
-  reasoning_effort: none
-green_cross:
-  egressPermitted: false
-  reviewedLoopbackOnly: true
-  allowedLoopbackHosts:
-    - 127.0.0.1
-    - "::1"
-  fullTextBytesHeld: 0
-  reviewStatus: unreviewed
-  autoPublishAllowed: false
-hirameki_guardrails:
-  g1ReleaseClockObservationOnly: true
-  g6NoPersonInventor: true
-  allowedPrimaryHosts:
-    - api.uspto.gov
-    - ops.epo.org
-    - patentscope.wipo.int
-  prohibitedCommercialVendors:
-    - Derwent
-    - Westlaw
-    - LexisNexis
-    - Bloomberg Law
-    - Wolters Kluwer
-providers:
-  murakumo-loopback:
-    base_url: ${MURAKUMO_LOOPBACK_BASE_URL}
-    api_mode: chat_completions
-    egressPermitted: false
-    reviewedLoopbackOnly: true
-    models:
-      ${MURAKUMO_LOOPBACK_MODEL}:
-        context_length: 65536
-        max_tokens: 4096
-        reasoning_effort: none
-telemetry:
-  profile: ${PROFILE_ID}
-  project: cloud-itonami/app-itonami-hirameki
-  ontology_rid: ${HIRAMEKI_ONTOLOGY_RID}
-`;
+const osdkBotJson =
+  JSON.stringify(
+    {
+      schema: "itonami.osdk-bot-profile.v1",
+      runtime: "osdk-oac",
+      id: PROFILE_ID,
+      project: "cloud-itonami/app-itonami-hirameki",
+      ontologyApiName: DEFAULT_HIRAMEKI_MURAKUMO_PROFILE.ontologyApiName,
+      ontologyRid: HIRAMEKI_ONTOLOGY_RID,
+      oacCompanionPath: "ontology/hirameki-chishiki.oac.kotoba",
+      inference: {
+        provider: "murakumo-loopback",
+        baseUrl: MURAKUMO_LOOPBACK_BASE_URL,
+        model: MURAKUMO_LOOPBACK_MODEL,
+        apiMode: "chat_completions",
+        contextLength: 65536,
+        maxTokens: 4096,
+        reasoningEffort: "none",
+        egressPermitted: false,
+        reviewedLoopbackOnly: true,
+        allowedLoopbackHosts: ["127.0.0.1", "::1"],
+      },
+      guardrails: {
+        fullTextBytesHeld: 0,
+        reviewStatus: "unreviewed",
+        autoPublishAllowed: false,
+        g1ReleaseClockObservationOnly: true,
+        g6NoPersonInventor: true,
+        allowedPrimaryHosts: [...REVIEWED_TOKKYO_GENSEN_ALLOWLIST],
+        prohibitedCommercialVendors: [
+          "Derwent",
+          "Westlaw",
+          "LexisNexis",
+          "Bloomberg Law",
+          "Wolters Kluwer",
+        ],
+      },
+      authority: {
+        yakuwariPath: "yakuwari.edn",
+        yakuwariAsciiOnly: true,
+        defaultDecision: "blocked",
+      },
+    },
+    null,
+    2,
+  ) + "\n";
 
 const soulMd = `# SOUL - ${PROFILE_ID}
 
-hirameki（閃き）公開特許リリース・クロック観測プロファイル。
+hirameki（閃き）公開特許リリース・クロック観測 OSDK bot プロファイル（Pure Palantir OSDK + \`kotoba/oac/v1\`、KOTOBA-262 準拠）。
 
 ## 必須ガードレール（fail-closed）
 - **G1（解放地図のみ・非鑑定）**: 出願年・存続期間・引用グラフの観測のみを行う。Freedom-to-Operate (FTO) 意見、侵害判定、特許有効性/無効性の法的断定、回避設計、株価/訴訟予測は一切生成・記録しない。
@@ -118,26 +121,45 @@ const evidenceMts = `import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const profileRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const configPath = join(profileRoot, "config.yaml");
-const yakuwariPath = join(profileRoot, "yakuwari.edn");
+const botRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const manifestPath = join(botRoot, "osdk-bot.json");
+const yakuwariPath = join(botRoot, "yakuwari.edn");
 
-for (const req of [configPath, yakuwariPath]) {
+for (const req of [manifestPath, yakuwariPath]) {
   if (!existsSync(req)) {
     console.log("REFUSED: missing " + req);
     process.exit(1);
   }
 }
 
-const configRaw = readFileSync(configPath, "utf8");
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
+  runtime?: string;
+  ontologyRid?: string;
+  inference?: {
+    provider?: string;
+    baseUrl?: string;
+    model?: string;
+    egressPermitted?: boolean;
+    reviewedLoopbackOnly?: boolean;
+  };
+  guardrails?: {
+    fullTextBytesHeld?: number;
+    autoPublishAllowed?: boolean;
+  };
+};
+
 if (
-  !configRaw.includes("base_url: http://127.0.0.1:18236/v1") ||
-  !configRaw.includes("default: qwen4-35b-a3b") ||
-  !configRaw.includes("egressPermitted: false") ||
-  !configRaw.includes("autoPublishAllowed: false") ||
-  !configRaw.includes("fullTextBytesHeld: 0")
+  manifest.runtime !== "osdk-oac" ||
+  manifest.ontologyRid !== "${HIRAMEKI_ONTOLOGY_RID}" ||
+  manifest.inference?.provider !== "murakumo-loopback" ||
+  manifest.inference?.baseUrl !== "http://127.0.0.1:18236/v1" ||
+  manifest.inference?.model !== "qwen4-35b-a3b" ||
+  manifest.inference?.egressPermitted !== false ||
+  manifest.inference?.reviewedLoopbackOnly !== true ||
+  manifest.guardrails?.autoPublishAllowed !== false ||
+  manifest.guardrails?.fullTextBytesHeld !== 0
 ) {
-  console.log("REFUSED: config.yaml violates Green-Cross Murakumo loopback or hirameki guardrails");
+  console.log("REFUSED: osdk-bot.json violates osdk-oac runtime, Green-Cross Murakumo loopback, or hirameki guardrails");
   process.exit(1);
 }
 
@@ -147,18 +169,18 @@ console.log("MEASURE\\t${PROFILE_ID}.auto_publish_allowed\\t0");
 console.log("STATUS ok");
 `;
 
-await rm(PROFILE_DIR, { recursive: true, force: true });
+await rm(BOT_DIR, { recursive: true, force: true });
 
 const files = [
   { relPath: "SOUL.md", content: soulMd },
-  { relPath: "config.yaml", content: configYaml },
+  { relPath: "osdk-bot.json", content: osdkBotJson },
   { relPath: "yakuwari.edn", content: yakuwariEdn },
   { relPath: "scripts/evidence.mts", content: evidenceMts },
 ].sort((a, b) => (a.relPath < b.relPath ? -1 : 1));
 
 const checksumEntries: Array<{ path: string; sha256: string; bytes: number }> = [];
 for (const f of files) {
-  const abs = join(PROFILE_DIR, f.relPath);
+  const abs = join(BOT_DIR, f.relPath);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, f.content, "utf8");
   checksumEntries.push({
@@ -178,7 +200,9 @@ await writeFile(
   JSON.stringify(
     {
       ...DEFAULT_HIRAMEKI_MURAKUMO_PROFILE,
-      profilePath: `hermes/profiles/${PROFILE_ID}`,
+      runtime: "osdk-oac",
+      oacCompanionPath: "ontology/hirameki-chishiki.oac.kotoba",
+      profilePath: `config/osdk-bots/${PROFILE_ID}`,
       treeChecksum,
       files: checksumEntries,
     },
@@ -188,4 +212,4 @@ await writeFile(
   "utf8",
 );
 
-console.log(`[gen-profiles] ok profile=${PROFILE_ID} checksum=${treeChecksum.slice(0, 27)}`);
+console.log(`[gen-osdk-bots] ok bot=${PROFILE_ID} checksum=${treeChecksum.slice(0, 27)}`);
