@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -25,10 +25,23 @@ import {
 const ROOT = resolve(process.cwd());
 
 describe("Murakumo loopback (127.0.0.1:18236, qwen4-35b-a3b) & Green-Cross / hirameki G1 guardrails", () => {
-  it("generates reviewed loopback Murakumo profile with egressPermitted=false, fullTextBytesHeld=0, reviewStatus=unreviewed, autoPublishAllowed=false", () => {
-    const profileJson = JSON.parse(
-      readFileSync(resolve(ROOT, "config/hirameki-murakumo-profile.json"), "utf8"),
-    );
+  it("generates Pure OSDK + Kotoba OaC reviewed loopback Murakumo bot config with egressPermitted=false, fullTextBytesHeld=0, reviewStatus=unreviewed, autoPublishAllowed=false, and zero Hermes directory (KOTOBA-262)", () => {
+    expect(existsSync(resolve(ROOT, "hermes"))).toBe(false);
+    expect(existsSync(resolve(ROOT, "scripts/gen-profiles.mts"))).toBe(false);
+    expect(existsSync(resolve(ROOT, ".awai/ci.json"))).toBe(true);
+
+    const ciCfg = JSON.parse(readFileSync(resolve(ROOT, ".awai/ci.json"), "utf8")) as {
+      schema: string;
+      jobs: Array<{ id: string; steps: Array<{ id: string; run: string }> }>;
+    };
+    expect(ciCfg.schema).toBe("awai-repo-ci.v1");
+    expect(ciCfg.jobs.length).toBeGreaterThanOrEqual(1);
+
+    const profileRaw = readFileSync(resolve(ROOT, "config/hirameki-murakumo-profile.json"), "utf8");
+    const profileJson = JSON.parse(profileRaw);
+    expect(profileJson.runtime).toBe("osdk-oac");
+    expect(profileJson.oacCompanionPath).toBe("ontology/hirameki-chishiki.oac.kotoba");
+    expect(profileJson.profilePath).toBe("config/osdk-bots/hirameki-chishiki-shushu");
     expect(profileJson.baseUrl).toBe(MURAKUMO_LOOPBACK_BASE_URL);
     expect(profileJson.model).toBe(MURAKUMO_LOOPBACK_MODEL);
     expect(profileJson.egressPermitted).toBe(false);
@@ -36,22 +49,33 @@ describe("Murakumo loopback (127.0.0.1:18236, qwen4-35b-a3b) & Green-Cross / hir
     expect(profileJson.fullTextBytesHeld).toBe(0);
     expect(profileJson.reviewStatus).toBe("unreviewed");
     expect(profileJson.autoPublishAllowed).toBe(false);
+    expect(profileRaw.toLowerCase()).not.toContain("hermes");
     expect(validateMurakumoLoopbackProfile(profileJson).valid).toBe(true);
     expect(validateMurakumoLoopbackProfile(DEFAULT_HIRAMEKI_MURAKUMO_PROFILE).valid).toBe(true);
 
-    const cfg = readFileSync(
-      resolve(ROOT, "hermes/profiles/hirameki-chishiki-shushu/config.yaml"),
+    const manifestRaw = readFileSync(
+      resolve(ROOT, "config/osdk-bots/hirameki-chishiki-shushu/osdk-bot.json"),
       "utf8",
     );
-    expect(cfg).toContain("base_url: http://127.0.0.1:18236/v1");
-    expect(cfg).toContain("default: qwen4-35b-a3b");
-    expect(cfg).toContain("egressPermitted: false");
-    expect(cfg).toContain("autoPublishAllowed: false");
-    expect(cfg).not.toContain("openrouter.ai");
+    const manifest = JSON.parse(manifestRaw) as {
+      schema: string;
+      runtime: string;
+      inference: { baseUrl: string; model: string; egressPermitted: boolean };
+      guardrails: { autoPublishAllowed: boolean; fullTextBytesHeld: number };
+    };
+    expect(manifest.schema).toBe("itonami.osdk-bot-profile.v1");
+    expect(manifest.runtime).toBe("osdk-oac");
+    expect(manifest.inference.baseUrl).toBe("http://127.0.0.1:18236/v1");
+    expect(manifest.inference.model).toBe("qwen4-35b-a3b");
+    expect(manifest.inference.egressPermitted).toBe(false);
+    expect(manifest.guardrails.autoPublishAllowed).toBe(false);
+    expect(manifest.guardrails.fullTextBytesHeld).toBe(0);
+    expect(manifestRaw).not.toContain("openrouter.ai");
+    expect(manifestRaw.toLowerCase()).not.toContain("hermes");
 
     const out = execFileSync(
       process.execPath,
-      [resolve(ROOT, "hermes/profiles/hirameki-chishiki-shushu/scripts/evidence.mts")],
+      [resolve(ROOT, "config/osdk-bots/hirameki-chishiki-shushu/scripts/evidence.mts")],
       { encoding: "utf8" },
     );
     expect(out).toContain("STATUS ok");

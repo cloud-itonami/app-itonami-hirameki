@@ -15,7 +15,8 @@
     "osdk:compile": "maker -i ontology/ontology.mts -o ontology/ontology.json",
     "osdk:sdk": "node scripts/generate-sdk.mts",
     "osdk:all": "pnpm run osdk:compile && pnpm run osdk:sdk",
-    "profiles:gen": "node scripts/gen-profiles.mts",
+    "bots:gen": "node scripts/gen-osdk-bots.mts",
+    "profiles:gen": "node scripts/gen-osdk-bots.mts",
     "snapshot:export": "node scripts/export-snapshot-v2.mts",
     "test": "vitest run"
   },

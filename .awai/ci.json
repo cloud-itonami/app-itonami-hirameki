@@ -1,0 +1,26 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-node24:20261216",
+  "jobs": [
+    {
+      "id": "osdk-and-tests",
+      "install": [
+        "pnpm install --frozen-lockfile"
+      ],
+      "steps": [
+        {
+          "id": "osdk-all",
+          "run": "pnpm run osdk:all"
+        },
+        {
+          "id": "check",
+          "run": "pnpm run check"
+        },
+        {
+          "id": "test",
+          "run": "pnpm test"
+        }
+      ]
+    }
+  ]
+}
